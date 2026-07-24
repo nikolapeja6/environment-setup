@@ -66,43 +66,43 @@ $tasks = @(
     ####################
     # Install Software #
     ####################
-    @{ Name = "Notepad++"; Action = {
-        winget install --id Notepad++.Notepad++ -e --accept-package-agreements --accept-source-agreements
-        $notepadPlusPlusConfigFile = "$env:APPDATA\Notepad++\config.xml"
-        $myNotepadPlusPlusConfig = "$repoRoot\app_settings\Notepad++\config.xml"
-        Copy-Item -Path $myNotepadPlusPlusConfig -Destination $notepadPlusPlusConfigFile -Force
-    }},
+    #@{ Name = "Notepad++"; Action = {
+    #    winget install --id Notepad++.Notepad++ -e --accept-package-agreements --accept-source-agreements
+    #    $notepadPlusPlusConfigFile = "$env:APPDATA\Notepad++\config.xml"
+    #    $myNotepadPlusPlusConfig = "$repoRoot\app_settings\Notepad++\config.xml"
+    #    Copy-Item -Path $myNotepadPlusPlusConfig -Destination $notepadPlusPlusConfigFile -Force
+    #}},
     @{ Name = "7-Zip"; Action = {
         winget install --id 7zip.7zip -e --accept-package-agreements --accept-source-agreements
     }},
     @{ Name = "VideoLAN VLC"; Action = {
         winget install --id VideoLAN.VLC -e --accept-package-agreements --accept-source-agreements
     }},
-    @{ Name = "VS Code"; Action = {
-        winget install --id Microsoft.VisualStudioCode -e --scope machine --accept-package-agreements --accept-source-agreements --override '/SILENT /mergetasks="!runcode,addcontextmenufiles,addcontextmenufolders"'
-        $extensions = @(
-            "GitHub.copilot",
-            "GitHub.copilot-chat",
-            "ms-vscode.cpptools",
-            "ms-vscode.cpptools-extension-pack",
-            "ms-vscode.cpptools-themes",
-            "ms-vscode.cmake",
-            "ms-vscode.cmake-tools",
-            "ms-toolsai.jupyter",
-            "ms-toolsai.jupyter-renderers",
-            "ms-toolsai.jupyter-slideshow",
-            "ms-vscode.powershell",
-            "ms-python.vscode-pylance",
-            "ms-python.python",
-            "ms-python.debugpy"
-        )
-        #foreach ($extension in $extensions) {
-        #    Start-Process -FilePath "C:\Program Files\Microsoft VS Code\Code.exe" -ArgumentList "--install-extension $extension --force" -NoNewWindow -Wait
-        #}
-    }},
-    @{ Name = "Git"; Action = {
-        winget install --id Git.Git -e --accept-package-agreements --accept-source-agreements
-    }},
+    #@{ Name = "VS Code"; Action = {
+    #    winget install --id Microsoft.VisualStudioCode -e --scope machine --accept-package-agreements --accept-source-agreements --override '/SILENT /mergetasks="!runcode,addcontextmenufiles,addcontextmenufolders"'
+    #    $extensions = @(
+    #        "GitHub.copilot",
+    #        "GitHub.copilot-chat",
+    #        "ms-vscode.cpptools",
+    #        "ms-vscode.cpptools-extension-pack",
+    #        "ms-vscode.cpptools-themes",
+    #        "ms-vscode.cmake",
+    #        "ms-vscode.cmake-tools",
+    #        "ms-toolsai.jupyter",
+    #        "ms-toolsai.jupyter-renderers",
+    #        "ms-toolsai.jupyter-slideshow",
+    #        "ms-vscode.powershell",
+    #        "ms-python.vscode-pylance",
+    #        "ms-python.python",
+    #        "ms-python.debugpy"
+    #    )
+    #    #foreach ($extension in $extensions) {
+    #    #    Start-Process -FilePath "C:\Program Files\Microsoft VS Code\Code.exe" -ArgumentList "--install-extension $extension --force" -NoNewWindow -Wait
+    #    #}
+    #}},
+    #@{ Name = "Git"; Action = {
+    #    winget install --id Git.Git -e --accept-package-agreements --accept-source-agreements
+    #}},
     @{ Name = "ConEmu"; Action = {
         winget install --id Maximus5.ConEmu -e --accept-package-agreements --accept-source-agreements
         $conEmuConfigFile = "$env:APPDATA\ConEmu.xml"
@@ -118,19 +118,21 @@ $tasks = @(
     @{ Name = "Beyond Compare"; Action = {
         winget install --id ScooterSoftware.BeyondCompare -e --accept-package-agreements --accept-source-agreements
     }},
-    @{ Name = "Visual Studio 2022"; Action = {
-        winget install --id Microsoft.VisualStudio.2022.Enterprise -e --accept-package-agreements --accept-source-agreements
-    }},
+    #@{ Name = "Visual Studio 2022"; Action = {
+    #    winget install --id Microsoft.VisualStudio.2022.Enterprise -e --accept-package-agreements --accept-source-agreements
+    #}},
     @{ Name = "ProcMon"; Action = {
         winget install --id Microsoft.Sysinternals.ProcessMonitor -e --accept-package-agreements --accept-source-agreements
     }},
-    @{ Name = "GitHub Desktop"; Action = {
-        winget install --id GitHub.GitHubDesktop -e --accept-package-agreements --accept-source-agreements
+    #@{ Name = "GitHub Desktop"; Action = {
+    #    winget install --id GitHub.GitHubDesktop -e --accept-package-agreements --accept-source-agreements
+    #}},
+    #@{ Name = "Windows App"; Action = {
+    #    winget install --id Microsoft.WindowsApp -e --accept-package-agreements --accept-source-agreements
+    #}},
+    @{ Name = "WhatSprintIsIt"; Action = {
+        winget install --id nikolapeja6.WhatSprintIsItWallpaper
     }}
-    @{ Name = "Windows App"; Action = {
-        winget install --id Microsoft.WindowsApp -e --accept-package-agreements --accept-source-agreements
-    }}
-    
 )
 
 $totalTasks = $tasks.Count
