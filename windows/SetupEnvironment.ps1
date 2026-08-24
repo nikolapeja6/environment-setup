@@ -118,6 +118,9 @@ $tasks = @(
     @{ Name = "Beyond Compare"; Action = {
         winget install --id ScooterSoftware.BeyondCompare -e --accept-package-agreements --accept-source-agreements
     }},
+    @{ Name = "LockHunter"; Action = {
+        winget install --id CrystalRich.LockHunter -e --accept-package-agreements --accept-source-agreements
+    }},
     #@{ Name = "Visual Studio 2022"; Action = {
     #    winget install --id Microsoft.VisualStudio.2022.Enterprise -e --accept-package-agreements --accept-source-agreements
     #}},
