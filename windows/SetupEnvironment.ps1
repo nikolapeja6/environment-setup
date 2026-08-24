@@ -78,6 +78,9 @@ $tasks = @(
     @{ Name = "VideoLAN VLC"; Action = {
         winget install --id VideoLAN.VLC -e --accept-package-agreements --accept-source-agreements
     }},
+    @{ Name = "Python 3"; Action = {
+        winget install --id Python.Python.3.13 -e --accept-package-agreements --accept-source-agreements
+    }},
     #@{ Name = "VS Code"; Action = {
     #    winget install --id Microsoft.VisualStudioCode -e --scope machine --accept-package-agreements --accept-source-agreements --override '/SILENT /mergetasks="!runcode,addcontextmenufiles,addcontextmenufolders"'
     #    $extensions = @(
