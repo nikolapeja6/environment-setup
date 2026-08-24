@@ -106,6 +106,9 @@ $tasks = @(
     #@{ Name = "Git"; Action = {
     #    winget install --id Git.Git -e --accept-package-agreements --accept-source-agreements
     #}},
+    @{ Name = "GitButler"; Action = {
+        winget install --id GitButler.GitButler -e --accept-package-agreements --accept-source-agreements
+    }},
     @{ Name = "ConEmu"; Action = {
         winget install --id Maximus5.ConEmu -e --accept-package-agreements --accept-source-agreements
         $conEmuConfigFile = "$env:APPDATA\ConEmu.xml"
