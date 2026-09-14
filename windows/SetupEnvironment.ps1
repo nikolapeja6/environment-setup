@@ -108,6 +108,23 @@ $tasks = @(
     #}},
     @{ Name = "GitButler"; Action = {
         winget install --id GitButler.GitButler -e --accept-package-agreements --accept-source-agreements
+
+        $gitButlerDirectory = Join-Path $env:ProgramFiles "GitButler"
+        $butExecutable = Join-Path $gitButlerDirectory "but.exe"
+        if (-not (Test-Path -LiteralPath $butExecutable -PathType Leaf)) {
+            throw "GitButler CLI was not found at '$butExecutable'."
+        }
+
+        $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine")
+        $machinePathEntries = @($machinePath -split ";" | Where-Object { $_ })
+        if ($gitButlerDirectory -notin $machinePathEntries) {
+            [Environment]::SetEnvironmentVariable("Path", (($machinePathEntries + $gitButlerDirectory) -join ";"), "Machine")
+        }
+
+        $processPathEntries = @($env:Path -split ";" | Where-Object { $_ })
+        if ($gitButlerDirectory -notin $processPathEntries) {
+            $env:Path = ($processPathEntries + $gitButlerDirectory) -join ";"
+        }
     }},
     @{ Name = "ConEmu"; Action = {
         winget install --id Maximus5.ConEmu -e --accept-package-agreements --accept-source-agreements
