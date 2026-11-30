@@ -815,6 +815,9 @@ $tasks = @(
         Restart-WindowsExplorer
         Unpin-TaskbarApp -AppUserModelId "Microsoft.WindowsStore_8wekyb3d8bbwe!App" -DisplayName "Microsoft Store"
     }},
+    @{ Name = "Enable Hyper-V"; Group = "Windows settings"; SelectedByDefault = $false; Action = {
+        Enable-WindowsOptionalFeature -Online -FeatureName "Microsoft-Hyper-V" -All -NoRestart | Out-Null
+    }},
     @{ Name = "Date & time format"; Group = "Windows settings"; Action = {
         Set-TimeZone -Id "Central Europe Standard Time"
         Set-ItemProperty -Path "HKCU:\Control Panel\International" -Name "iFirstDayOfWeek" -Value 0
