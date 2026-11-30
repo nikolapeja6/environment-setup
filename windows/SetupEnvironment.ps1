@@ -11,6 +11,90 @@ function Show-ProgressBar {
     Write-Progress -Id $ActivityId -Activity $Activity -Status $Status -PercentComplete $PercentComplete
 }
 
+function Select-Tasks {
+    param (
+        [object[]]$Tasks,
+        [ref]$Cancelled
+    )
+
+    if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
+        throw "This script must be run in an interactive console."
+    }
+
+    [bool[]]$selected = @($Tasks | ForEach-Object { $true })
+    $currentIndex = 0
+    $topIndex = 0
+
+    while ($true) {
+        try {
+            $visibleRows = [Math]::Max(1, [Console]::WindowHeight - 7)
+        }
+        catch {
+            throw "This console does not support interactive task selection."
+        }
+
+        if ($currentIndex -lt $topIndex) {
+            $topIndex = $currentIndex
+        }
+        elseif ($currentIndex -ge ($topIndex + $visibleRows)) {
+            $topIndex = $currentIndex - $visibleRows + 1
+        }
+
+        $lastVisibleIndex = [Math]::Min($Tasks.Count - 1, $topIndex + $visibleRows - 1)
+
+        Clear-Host
+        Write-Host "Environment setup" -ForegroundColor Cyan
+        Write-Host "Use Up/Down to navigate, Space to include or exclude, Enter to start, and Esc to exit."
+        Write-Host ""
+
+        for ($i = $topIndex; $i -le $lastVisibleIndex; $i++) {
+            $cursor = if ($i -eq $currentIndex) { ">" } else { " " }
+            $checkbox = if ($selected[$i]) { "[x]" } else { "[ ]" }
+            $color = if ($i -eq $currentIndex) { "Cyan" } elseif ($selected[$i]) { "Gray" } else { "DarkGray" }
+            Write-Host "$cursor $checkbox $($Tasks[$i].Name)" -ForegroundColor $color
+        }
+
+        Write-Host ""
+        Write-Host "Showing $($topIndex + 1)-$($lastVisibleIndex + 1) of $($Tasks.Count) tasks. Selected: $(($selected | Where-Object { $_ }).Count)."
+
+        $key = [Console]::ReadKey($true)
+        switch ($key.Key) {
+            "UpArrow" {
+                if ($currentIndex -gt 0) {
+                    $currentIndex--
+                }
+            }
+            "DownArrow" {
+                if ($currentIndex -lt ($Tasks.Count - 1)) {
+                    $currentIndex++
+                }
+            }
+            "Home" {
+                $currentIndex = 0
+            }
+            "End" {
+                $currentIndex = $Tasks.Count - 1
+            }
+            "Spacebar" {
+                $selected[$currentIndex] = -not $selected[$currentIndex]
+            }
+            "Enter" {
+                return @(
+                    for ($i = 0; $i -lt $Tasks.Count; $i++) {
+                        if ($selected[$i]) {
+                            $Tasks[$i]
+                        }
+                    }
+                )
+            }
+            "Escape" {
+                $Cancelled.Value = $true
+                return @()
+            }
+        }
+    }
+}
+
 $repoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 
 $tasks = @(
@@ -158,17 +242,36 @@ $tasks = @(
     #}},
     @{ Name = "WhatSprintIsIt"; Action = {
         winget install --id nikolapeja6.WhatSprintIsItWallpaper
+    }},
+    @{ Name = "Restart Windows in 5 minutes"; Action = {
+        shutdown /r /t 300
     }}
 )
 
-$totalTasks = $tasks.Count
+$selectionCancelled = $false
+$selectedTasks = @(Select-Tasks -Tasks $tasks -Cancelled ([ref]$selectionCancelled))
+Clear-Host
+
+if ($selectionCancelled) {
+    Write-Host "Setup cancelled."
+    return
+}
+
+if ($selectedTasks.Count -eq 0) {
+    Write-Host "No tasks selected. Nothing to do."
+    return
+}
+
+Write-Host "The following tasks will be run:" -ForegroundColor Cyan
+foreach ($task in $selectedTasks) {
+    Write-Host "  - $($task.Name)"
+}
+Write-Host ""
+
+$totalTasks = $selectedTasks.Count
 for ($i = 0; $i -lt $totalTasks; $i++) {
-    $task = $tasks[$i]
+    $task = $selectedTasks[$i]
     Show-ProgressBar -ActivityId 1 -Activity "Setting up environment" -Status $task.Name -PercentComplete (($i / $totalTasks) * 100)
     & $task.Action
 }
 Show-ProgressBar -ActivityId 1 -Activity "Setting up environment" -Status "Completed" -PercentComplete 100
-
-# Restart
-Write-Host "Restarting in 5min..."
-shutdown /r /t 300
