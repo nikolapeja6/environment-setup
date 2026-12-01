@@ -818,6 +818,9 @@ $tasks = @(
     @{ Name = "Enable Hyper-V"; Group = "Windows settings"; SelectedByDefault = $false; Action = {
         Enable-WindowsOptionalFeature -Online -FeatureName "Microsoft-Hyper-V" -All -NoRestart | Out-Null
     }},
+    @{ Name = "Enable Windows long paths"; Group = "Windows settings"; Action = {
+        Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -Type DWord -Force
+    }},
     @{ Name = "Date & time format"; Group = "Windows settings"; Action = {
         Set-TimeZone -Id "Central Europe Standard Time"
         Set-ItemProperty -Path "HKCU:\Control Panel\International" -Name "iFirstDayOfWeek" -Value 0
