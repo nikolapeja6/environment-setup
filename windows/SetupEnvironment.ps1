@@ -815,6 +815,10 @@ $tasks = @(
         Restart-WindowsExplorer
         Unpin-TaskbarApp -AppUserModelId "Microsoft.WindowsStore_8wekyb3d8bbwe!App" -DisplayName "Microsoft Store"
     }},
+    @{ Name = "Hide desktop icons"; Group = "Windows settings"; Action = {
+        Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "HideIcons" -Value 1 -Type DWord -Force
+        Restart-WindowsExplorer
+    }},
     @{ Name = "Enable Hyper-V"; Group = "Windows settings"; SelectedByDefault = $false; Action = {
         Enable-WindowsOptionalFeature -Online -FeatureName "Microsoft-Hyper-V" -All -NoRestart | Out-Null
     }},
